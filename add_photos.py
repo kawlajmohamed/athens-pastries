@@ -24,6 +24,7 @@ HERE = Path(__file__).resolve().parent
 PAGE_IN = HERE / "athens-pastries-redesign.html"
 PAGE_OUT = HERE / "athens-pastries-with-photos.html"
 PHOTOS = HERE / "photos"
+LINKS = HERE / "photo-links.txt"
 
 # file name in /photos  ->  (placeholder text on the page, alt text for the photo, max width in px)
 SLOTS = {
@@ -55,18 +56,53 @@ except ImportError:
     Image = None
 
 
+def read_links():
+    """photo-links.txt lines look like:  menu-spanakopita: https://i.pinimg.com/....jpg"""
+    links = {}
+    if LINKS.exists():
+        for line in LINKS.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or ":" not in line:
+                continue
+            name, url = line.split(":", 1)
+            name, url = name.strip(), url.strip()
+            if url.startswith("http"):
+                links[name] = url
+    return links
+
+
+LINKED = {}
+
+
+def download(name, url):
+    import urllib.request
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (photo-builder)"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            data = r.read()
+        if not (data[:3] == b"\xff\xd8\xff" or data[:8] == b"\x89PNG\r\n\x1a\n" or data[8:12] == b"WEBP" or data[:4] == b"GIF8"):
+            print(f"  ! {name}: that link is a web page, not an image. Right-click the photo and choose 'Copy image address'.")
+            return None
+        return data
+    except Exception as e:
+        print(f"  ! {name}: couldn't download ({e})")
+        return None
+
+
 def find_photo(name):
+    """A file in /photos wins; otherwise a link from photo-links.txt."""
     for ext in EXTS:
         p = PHOTOS / (name + ext)
         if p.exists():
-            return p
+            return p.read_bytes()
+    if name in LINKED:
+        return LINKED[name]
     return None
 
 
-def to_data_uri(path, max_w):
-    raw = path.read_bytes()
+def to_data_uri(raw, max_w):
     if Image is None:
-        mime = {"png": "image/png", "webp": "image/webp"}.get(path.suffix.lower().lstrip("."), "image/jpeg")
+        mime = "image/png" if raw[:4] == b"\x89PNG" else "image/webp" if raw[8:12] == b"WEBP" else "image/jpeg"
         return f"data:{mime};base64," + base64.b64encode(raw).decode()
     im = ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert("RGB")
     if im.width > max_w:
@@ -81,6 +117,13 @@ def main():
         sys.exit(f"Can't find {PAGE_IN.name}. Put it in the same folder as this script.")
     PHOTOS.mkdir(exist_ok=True)
     html = PAGE_IN.read_text(encoding="utf-8")
+    for name, url in read_links().items():
+        if name not in SLOTS and name not in TOPPINGS:
+            print(f"  ! '{name}' in photo-links.txt isn't a known photo name, skipped.")
+            continue
+        data = download(name, url)
+        if data:
+            LINKED[name] = data
 
     # every placeholder looks like: <div class="ph ..."><svg ...camera...></svg>[<span>]Photo: LABEL[</span>]</div>
     ph = re.compile(
@@ -118,6 +161,11 @@ def main():
         return f'<div class="ph has-img{cls}"{louk_id}{extra}><img src="{uri}" alt="{alt}"{lazy}></div>'
 
     html = ph.sub(swap, html)
+    if topping_attrs and "louk-cinnamon" not in used:
+        for slot in TOPPINGS:
+            if slot in used:
+                used.remove(slot)
+        print("  ! The Chocolate / Just Honey photos only show once there's a louk-cinnamon photo too (it's the one shown first). Add one and run again.")
 
     css = (".ph.has-img{padding:0}.ph.has-img::after{display:none}"
            ".ph.has-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}")

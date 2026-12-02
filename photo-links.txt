@@ -1,0 +1,25 @@
+# Paste photo links here, one per line:   photo-name: link
+# How to get a link: right-click the photo (on a phone, press and hold it)
+# and choose "Copy image address" / "Copy image link". The link should end in
+# .jpg, .png or .webp, e.g. https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg
+# A photo uploaded to the photos folder with the same name wins over a link.
+# Lines starting with # are ignored. Delete the # before a line to use it.
+
+# hero-loukoumades:
+# hero-pies:
+# hero-coffee:
+# hero-cafe:
+# louk-cinnamon:
+# louk-chocolate:
+# louk-honey:
+# menu-loukoumades:
+# menu-galaktoboureko:
+# menu-bougatsa:
+# menu-tiropita:
+# menu-spanakopita:
+# menu-kreatopita:
+# menu-cheese-pocket:
+# menu-greek-coffee:
+# menu-freddo:
+# menu-frappe:
+# story:
