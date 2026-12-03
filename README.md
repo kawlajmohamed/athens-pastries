@@ -9,6 +9,8 @@ Every time something changes in this repository, GitHub puts the photos from `ph
    `menu-spanakopita: https://i.pinimg.com/736x/ab/cd/ef/abcdef.jpg`
 4. Click **Commit changes**. The site updates in about a minute.
 
+**Section backgrounds:** at the bottom of `photo-links.txt` there are `bg-…` names (`bg-home`, `bg-menu`, `bg-catering`, `bg-footer` and more). Paste a pattern or texture link there to put it behind that whole section. A soft veil goes over it automatically so the writing stays readable. To make an image show more or less, change the last number of its veil in `BACKGROUNDS` near the top of `add_photos.py`: lower shows more of the image, higher shows less.
+
 If a photo doesn't show up, open the **Actions** tab, click the latest run, then **build → Run python add_photos.py** to see which link didn't work.
 
 ## Adding photos by uploading files

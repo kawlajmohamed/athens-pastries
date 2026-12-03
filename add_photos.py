@@ -48,6 +48,19 @@ SLOTS = {
 # extra loukoumades photos used by the Chocolate / Just Honey buttons
 TOPPINGS = {"louk-chocolate": "chocolate", "louk-honey": "honey"}
 
+# section backgrounds: name -> (CSS selector, veil colour laid over the image so text stays readable)
+# The last number in each veil is how strong it is: 1 hides the image, 0 shows it fully.
+BACKGROUNDS = {
+    "bg-home":        (".hero",       "rgba(251,246,234,.90)"),
+    "bg-loukoumades": (".spotlight",  "rgba(248,236,207,.90)"),
+    "bg-menu":        (".menu",       "rgba(251,246,234,.92)"),
+    "bg-reviews":     (".reviews",    "rgba(251,246,234,.90)"),
+    "bg-catering":    (".cater-card", "rgba(10,79,73,.88)"),
+    "bg-locations":   (".visit",      "rgba(255,253,248,.90)"),
+    "bg-connect":     (".follow",     "rgba(251,246,234,.90)"),
+    "bg-footer":      ("footer",      "rgba(10,79,73,.90)"),
+}
+
 EXTS = (".jpg", ".jpeg", ".png", ".webp", ".JPG", ".JPEG", ".PNG", ".WEBP")
 
 try:
@@ -100,7 +113,7 @@ def find_photo(name):
     return None
 
 
-def to_data_uri(raw, max_w):
+def to_data_uri(raw, max_w, quality=80):
     if Image is None:
         mime = "image/png" if raw[:4] == b"\x89PNG" else "image/webp" if raw[8:12] == b"WEBP" else "image/jpeg"
         return f"data:{mime};base64," + base64.b64encode(raw).decode()
@@ -108,7 +121,7 @@ def to_data_uri(raw, max_w):
     if im.width > max_w:
         im = im.resize((max_w, round(im.height * max_w / im.width)), Image.LANCZOS)
     buf = io.BytesIO()
-    im.save(buf, "JPEG", quality=80, optimize=True, progressive=True)
+    im.save(buf, "JPEG", quality=quality, optimize=True, progressive=True)
     return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
@@ -118,7 +131,7 @@ def main():
     PHOTOS.mkdir(exist_ok=True)
     html = PAGE_IN.read_text(encoding="utf-8")
     for name, url in read_links().items():
-        if name not in SLOTS and name not in TOPPINGS:
+        if name not in SLOTS and name not in TOPPINGS and name not in BACKGROUNDS:
             print(f"  ! '{name}' in photo-links.txt isn't a known photo name, skipped.")
             continue
         data = download(name, url)
@@ -169,6 +182,14 @@ def main():
 
     css = (".ph.has-img{padding:0}.ph.has-img::after{display:none}"
            ".ph.has-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}")
+    for slot, (sel, veil) in BACKGROUNDS.items():
+        raw = find_photo(slot)
+        if not raw:
+            continue
+        used.append(slot)
+        uri = to_data_uri(raw, 1400, quality=60)  # only a faint version shows, so it can be lighter
+        css += (f"\n{sel}{{background-image:linear-gradient({veil},{veil}),url('{uri}');"
+                "background-size:cover;background-position:center}")
     html = html.replace("</style>", css + "\n</style>", 1)
 
     PAGE_OUT.write_text(html, encoding="utf-8")
