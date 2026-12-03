@@ -194,6 +194,12 @@ section{padding:var(--s6) 0}
 .filters button:hover{border-color:var(--aegean)}
 .filters button[aria-pressed="true"]{background:var(--aegean);border-color:var(--aegean);color:#fff}
 .menu-count{font-size:.85rem;color:var(--muted);margin-bottom:28px}
+.sec-head{width:fit-content;max-width:100%;margin-inline:auto}
+.sec-head .filters{margin-bottom:12px}
+.menu .sec-head{margin-bottom:28px}
+.menu .sec-head .menu-count{margin-bottom:0}
+footer .opa{width:fit-content;max-width:calc(100% - 32px);margin:48px auto 0;padding-top:28px}
+footer .foot{margin-top:24px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px;list-style:none;text-align:left}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;position:relative;display:flex;flex-direction:column}
 .card[hidden]{display:none}
@@ -468,6 +474,7 @@ footer .key{background-image:var(--key-light);opacity:.18}
 <!-- MENU -->
 <section id="menu" class="menu" aria-labelledby="menu-title">
   <div class="wrap center">
+    <div class="sec-head">
     <span class="eyebrow">The menu</span>
     <h2 class="h2" id="menu-title">Traditional menu, new flavours</h2>
     <p class="lead">Classic recipes, made the same way every time, and always worth craving.</p>
@@ -479,6 +486,7 @@ footer .key{background-image:var(--key-light);opacity:.18}
       <button aria-pressed="false" data-filter="drinks">Coffee and Drinks</button>
     </div>
     <p class="menu-count" id="menu-count" aria-live="polite">Showing all 10 items</p>
+    </div>
     <ul class="grid">
       <li class="card reveal" data-cat="sweet" data-fav><span class="tag"><svg aria-hidden="true"><use href="#heart"/></svg>Fan Favourite</span><div class="ph"><svg aria-hidden="true"><use href="#camera"/></svg>Photo: Loukoumades</div><div class="card-body"><span class="cat">Sweet</span><h3>Loukoumades</h3><p>Fried golden, soaked in honey and topped with cinnamon or chocolate. The reason a lot of people walk in.</p></div></li>
       <li class="card reveal" data-cat="sweet" data-fav><span class="tag"><svg aria-hidden="true"><use href="#heart"/></svg>Fan Favourite</span><div class="ph t2"><svg aria-hidden="true"><use href="#camera"/></svg>Photo: Galaktoboureko</div><div class="card-body"><span class="cat">Sweet</span><h3>Galaktoboureko</h3><p>Silky custard baked in phyllo and finished with syrup.</p></div></li>
@@ -550,8 +558,10 @@ footer .key{background-image:var(--key-light);opacity:.18}
 <!-- VISIT -->
 <section id="locations" class="visit" aria-labelledby="visit-title">
   <div class="wrap center">
+    <div class="sec-head">
     <span class="eyebrow">Visit us</span>
     <h2 class="h2" id="visit-title">Two spots, same family recipes</h2>
+    </div>
     <div class="locs">
       <article class="loc reveal" aria-labelledby="loc-dan">
         <div class="map"><div class="map-fallback"><svg aria-hidden="true"><use href="#pin"/></svg>509 Danforth Ave</div><iframe loading="lazy" title="Map of the Danforth location" src="https://www.google.com/maps?q=Athens+Pastries+509+Danforth+Ave+Toronto&z=16&output=embed"></iframe></div>
@@ -585,9 +595,11 @@ footer .key{background-image:var(--key-light);opacity:.18}
 <!-- FOLLOW -->
 <section class="follow" id="connect" aria-labelledby="follow-title">
   <div class="wrap center">
+    <div class="sec-head">
     <span class="eyebrow">Follow along</span>
     <h2 class="h2" id="follow-title">Come hang out online too</h2>
     <p class="lead">Fresh batches, behind the scenes and a lot of honey. Follow us so you never miss a tray.</p>
+    </div>
     <ul class="socials">
       <li><a class="social" href="https://www.instagram.com/athenspastries/" target="_blank" rel="noopener"><span class="ico ig"><svg aria-hidden="true"><use href="#ig"/></svg></span><span><h3>Instagram</h3><p>@athenspastries</p></span><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a></li>
       <li><a class="social" href="https://www.tiktok.com/@athenspastries" target="_blank" rel="noopener"><span class="ico tt-i"><svg aria-hidden="true"><use href="#tt"/></svg></span><span><h3>TikTok</h3><p>@athenspastries</p></span><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a></li>

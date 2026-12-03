@@ -48,18 +48,23 @@ SLOTS = {
 # extra loukoumades photos used by the Chocolate / Just Honey buttons
 TOPPINGS = {"louk-chocolate": "chocolate", "louk-honey": "honey"}
 
-# section backgrounds: name -> (CSS selector, veil colour laid over the image so text stays readable)
-# The last number in each veil is how strong it is: 1 hides the image, 0 shows it fully.
+# section backgrounds: name -> (section the photo goes behind, writing that gets a solid card,
+#                                small labels that get a solid pill, card style)
+# The photo shows at full strength; only the writing sits on a card so it stays readable.
 BACKGROUNDS = {
-    "bg-home":        (".hero",       "rgba(251,246,234,.90)"),
-    "bg-loukoumades": (".spotlight",  "rgba(248,236,207,.90)"),
-    "bg-menu":        (".menu",       "rgba(251,246,234,.92)"),
-    "bg-story":       (".story",      "rgba(255,253,248,.90)"),
-    "bg-reviews":     (".reviews",    "rgba(251,246,234,.90)"),
-    "bg-catering":    (".cater-card", "rgba(10,79,73,.88)"),
-    "bg-locations":   (".visit",      "rgba(255,253,248,.90)"),
-    "bg-connect":     (".follow",     "rgba(251,246,234,.90)"),
-    "bg-footer":      ("footer",      "rgba(10,79,73,.90)"),
+    "bg-home":        (".hero",      ".hero .hero-copy",                     ".hero .show-num",            "light"),
+    "bg-loukoumades": (".spotlight", ".spotlight .spot",                     "",                           "light"),
+    "bg-menu":        (".menu",      ".menu .sec-head",                      "",                           "light"),
+    "bg-story":       (".story",     ".story .story-grid > div:last-child",  "",                           "light"),
+    "bg-reviews":     (".reviews",   ".reviews .rev-head",                   "",                           "light"),
+    "bg-catering":    (".cater",     "",                                     "",                           "light"),
+    "bg-locations":   (".visit",     ".visit .sec-head",                     "",                           "light"),
+    "bg-connect":     (".follow",    ".follow .sec-head",                    ".follow .vid figcaption",    "light"),
+    "bg-footer":      ("footer",     "footer .opa, footer .foot",            "footer .copy",               "dark"),
+}
+CARD = {
+    "light": "background:#FFFDF8;color:#1E1A14;box-shadow:0 14px 36px -14px rgba(30,26,20,.35)",
+    "dark":  "background:#0A4F49;color:#fff;box-shadow:0 14px 36px -14px rgba(0,0,0,.45)",
 }
 
 EXTS = (".jpg", ".jpeg", ".png", ".webp", ".JPG", ".JPEG", ".PNG", ".WEBP")
@@ -183,14 +188,19 @@ def main():
 
     css = (".ph.has-img{padding:0}.ph.has-img::after{display:none}"
            ".ph.has-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}")
-    for slot, (sel, veil) in BACKGROUNDS.items():
+    for slot, (sel, cards, pills, style) in BACKGROUNDS.items():
         raw = find_photo(slot)
         if not raw:
             continue
         used.append(slot)
-        uri = to_data_uri(raw, 1400, quality=60)  # only a faint version shows, so it can be lighter
-        css += (f"\n{sel}{{background-image:linear-gradient({veil},{veil}),url('{uri}');"
-                "background-size:cover;background-position:center}")
+        uri = to_data_uri(raw, 1800, quality=78)
+        css += (f"\n{sel}{{background:url('{uri}') center/cover no-repeat}}"
+                f"\n{sel}::before{{display:none}}")
+        if cards:
+            css += (f"\n{cards}{{{CARD[style]};border-radius:24px;padding:28px 32px}}"
+                    f"\n@media (max-width:560px){{{cards}{{padding:22px 20px}}}}")
+        if pills:
+            css += f"\n{pills}{{{CARD[style]};width:fit-content;margin-inline:auto;padding:6px 14px;border-radius:999px}}"
     html = html.replace("</style>", css + "\n</style>", 1)
 
     PAGE_OUT.write_text(html, encoding="utf-8")
