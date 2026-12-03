@@ -226,9 +226,9 @@ section{padding:var(--s6) 0}
 .cater-actions{display:flex;flex-direction:column;gap:12px;align-items:stretch}
 
 /* ============ 12. Visit ============ */
-.visit{background:var(--bg)}
+.visit{background:var(--paper)}
 .locs{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px;text-align:left}
-.loc{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.loc{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
 .map{position:relative;height:260px;background:
   repeating-linear-gradient(0deg,transparent 0 38px,rgba(15,110,102,.08) 38px 40px),
   repeating-linear-gradient(90deg,transparent 0 38px,rgba(15,110,102,.08) 38px 40px),#EAF3F0}
@@ -250,9 +250,9 @@ section{padding:var(--s6) 0}
 .loc-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
 
 /* ============ 13. Follow ============ */
-.follow{background:var(--paper)}
+.follow{background:var(--bg)}
 .socials{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;list-style:none}
-.social{display:flex;align-items:center;gap:16px;text-align:left;text-decoration:none;background:var(--bg);border:1.5px solid var(--line);border-radius:var(--r);padding:20px 22px;transition:border-color var(--fast) var(--ease),background-color var(--fast) var(--ease)}
+.social{display:flex;align-items:center;gap:16px;text-align:left;text-decoration:none;background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);padding:20px 22px;transition:border-color var(--fast) var(--ease),background-color var(--fast) var(--ease)}
 .social:hover{border-color:var(--aegean);background:var(--aegean-soft)}
 .ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;flex:none}
 .ico svg{width:26px;height:26px}
@@ -352,7 +352,7 @@ footer .key{background-image:var(--key-light);opacity:.18}
     <symbol id="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="chevl" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="ico-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
     <symbol id="up" viewBox="0 0 24 24"><path d="M6 14l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
@@ -363,9 +363,9 @@ footer .key{background-image:var(--key-light);opacity:.18}
   </defs>
 </svg>
 
-<div class="concept" role="note">Website concept by <b>Kawla Mohamed</b> for Athens Pastries. This is a preview, not the official site.</div>
+<div class="concept" role="note" id="top">Website concept by <b>Kawla Mohamed</b> for Athens Pastries. This is a preview, not the official site.</div>
 
-<header class="site-header" id="top">
+<header class="site-header">
   <div class="wrap nav">
     <a href="#top" class="brand" aria-label="Athens Pastries, back to top">
       <span class="logo" role="img" aria-label="Athens Pastries logo"></span>
@@ -373,21 +373,20 @@ footer .key{background-image:var(--key-light);opacity:.18}
     </a>
     <nav aria-label="Main">
       <ul class="links">
+        <li><a href="#top">Home</a></li>
         <li><a href="#menu">Menu</a></li>
-        <li><a href="#loukoumades">Loukoumades</a></li>
         <li><a href="#story">Our Story</a></li>
         <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#locations">Locations</a></li>
         <li><a href="#connect">Connect</a></li>
       </ul>
     </nav>
     <div class="nav-actions">
-      <a href="#visit" class="btn btn-primary btn-sm nav-cta"><svg aria-hidden="true"><use href="#pin"/></svg>Hours &amp; Locations</a>
-      <button class="burger" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><svg aria-hidden="true"><use href="#menu"/></svg></button>
+      <button class="burger" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><svg aria-hidden="true"><use href="#ico-menu"/></svg></button>
     </div>
   </div>
   <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
-    <a href="#menu">Menu</a><a href="#loukoumades">Loukoumades</a><a href="#story">Our Story</a><a href="#reviews">Reviews</a><a href="#connect">Connect</a>
-    <a href="#visit" class="btn btn-primary"><svg aria-hidden="true"><use href="#pin"/></svg>Hours &amp; Locations</a>
+    <a href="#top">Home</a><a href="#menu">Menu</a><a href="#story">Our Story</a><a href="#reviews">Reviews</a><a href="#locations">Locations</a><a href="#connect">Connect</a>
   </nav>
   <div class="voyage" aria-hidden="true">
     <svg class="sea" viewBox="0 0 1200 14" preserveAspectRatio="none"><path d="M0 7 Q 37.5 -1 75 7 T 150 7 T 225 7 T 300 7 T 375 7 T 450 7 T 525 7 T 600 7 T 675 7 T 750 7 T 825 7 T 900 7 T 975 7 T 1050 7 T 1125 7 T 1200 7" fill="none" stroke="#B9DCD6" stroke-width="2"/></svg>
@@ -441,26 +440,7 @@ footer .key{background-image:var(--key-light);opacity:.18}
   <div class="wrap">
     <h2 id="today-title">Today</h2>
     <div class="today-loc"><strong>The Danforth</strong><span class="status" data-status="dan"><i aria-hidden="true"></i><span>Checking hours</span></span><a href="tel:+14164635144">(416) 463-5144</a></div>
-    <div class="today-loc"><strong>Victoria Park</strong><span class="status" data-status="vp"><i aria-hidden="true"></i><span>Checking hours</span></span><a href="#visit">All hours</a></div>
-  </div>
-</section>
-
-<!-- REVIEWS -->
-<section id="reviews" class="reviews" aria-labelledby="rev-title">
-  <div class="wrap">
-    <div class="rev-head reveal">
-      <div>
-        <span class="eyebrow">Kind words</span>
-        <h2 class="h2" id="rev-title">What our guests are saying</h2>
-      </div>
-      <a href="https://app.reviewflowz.com/l/2l7BGn7osZjIbVivkZaDCs" target="_blank" rel="noopener" class="btn btn-ghost btn-sm"><svg aria-hidden="true"><use href="#pen"/></svg>Leave a Google Review<span class="sr-only"> (opens in a new tab)</span></a>
-    </div>
-    <ul class="rev-grid">
-      <li class="rev reveal"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><blockquote>“Perfectly golden brown and glazed with honey. Outside crispy and inside fluffy.”</blockquote><cite>Yelp review</cite></li>
-      <li class="rev reveal"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><blockquote>“Classic shop for sweet and savoury pastries in Greektown.”</blockquote><cite>51.ca review</cite></li>
-      <li class="rev reveal"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><blockquote>“The best bogatsa! Not too sweet, just heavenly!”</blockquote><cite>Tripadvisor review</cite></li>
-      <li class="rev reveal"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><blockquote>“Friendly staff and delicious pastries. Very nice Greek Coffee.”</blockquote><cite>Wanderlog review</cite></li>
-    </ul>
+    <div class="today-loc"><strong>Victoria Park</strong><span class="status" data-status="vp"><i aria-hidden="true"></i><span>Checking hours</span></span><a href="#locations">All hours</a></div>
   </div>
 </section>
 
@@ -531,6 +511,25 @@ footer .key{background-image:var(--key-light);opacity:.18}
   </div>
 </section>
 
+<!-- REVIEWS -->
+<section id="reviews" class="reviews" aria-labelledby="rev-title">
+  <div class="wrap">
+    <div class="rev-head reveal">
+      <div>
+        <span class="eyebrow">Kind words</span>
+        <h2 class="h2" id="rev-title">What our guests are saying</h2>
+      </div>
+      <a href="https://app.reviewflowz.com/l/2l7BGn7osZjIbVivkZaDCs" target="_blank" rel="noopener" class="btn btn-ghost btn-sm"><svg aria-hidden="true"><use href="#pen"/></svg>Leave a Google Review<span class="sr-only"> (opens in a new tab)</span></a>
+    </div>
+    <ul class="rev-grid">
+      <li class="rev reveal"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><blockquote>“Perfectly golden brown and glazed with honey. Outside crispy and inside fluffy.”</blockquote><cite>Yelp review</cite></li>
+      <li class="rev reveal"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><blockquote>“Classic shop for sweet and savoury pastries in Greektown.”</blockquote><cite>51.ca review</cite></li>
+      <li class="rev reveal"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><blockquote>“The best bogatsa! Not too sweet, just heavenly!”</blockquote><cite>Tripadvisor review</cite></li>
+      <li class="rev reveal"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><blockquote>“Friendly staff and delicious pastries. Very nice Greek Coffee.”</blockquote><cite>Wanderlog review</cite></li>
+    </ul>
+  </div>
+</section>
+
 <!-- CATERING -->
 <section class="cater" aria-labelledby="cater-title">
   <div class="wrap">
@@ -549,7 +548,7 @@ footer .key{background-image:var(--key-light);opacity:.18}
 </section>
 
 <!-- VISIT -->
-<section id="visit" class="visit" aria-labelledby="visit-title">
+<section id="locations" class="visit" aria-labelledby="visit-title">
   <div class="wrap center">
     <span class="eyebrow">Visit us</span>
     <h2 class="h2" id="visit-title">Two spots, same family recipes</h2>
@@ -656,7 +655,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     menu.classList.toggle('open', open);
     btn.setAttribute('aria-expanded', open);
     btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    btn.querySelector('use').setAttribute('href', open ? '#close' : '#menu');
+    btn.querySelector('use').setAttribute('href', open ? '#close' : '#ico-menu');
   };
   btn.addEventListener('click', () => set(!menu.classList.contains('open')));
   menu.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
