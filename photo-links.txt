@@ -28,12 +28,12 @@
 # Patterns or textures behind a whole section. A soft veil is laid over them
 # automatically so the writing stays readable. Busy or high-contrast images
 # work best on the dark sections (bg-catering, bg-footer).
- bg-home:https://i.pinimg.com/1200x/9a/33/99/9a3399a3054a3e4c7d5f84e478328e9a.jpg
+ bg-home:https://i.pinimg.com/736x/cb/61/8e/cb618ec2dc811ee98df756e6d358f7ae.jpg
 # bg-loukoumades:
  bg-menu:https://i.pinimg.com/736x/59/c7/6e/59c76e85e9aba3ec965b6e79d855e936.jpg
  bg-story:https://i.pinimg.com/736x/50/0e/62/500e6290c783dbf2e3034bac3382ac05.jpg
 # bg-reviews:
 # bg-catering:
- bg-locations:https://i.pinimg.com/736x/16/a0/65/16a0651d25ccdb05c2aba64b35d91077.jpg
+# bg-locations:
 # bg-connect:
 # bg-footer:
