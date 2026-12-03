@@ -411,7 +411,7 @@ footer .key{background-image:var(--key-light);opacity:.18}
       </div>
       <ul class="facts">
         <li><svg aria-hidden="true"><use href="#pin"/></svg>2 Toronto locations</li>
-        <li><svg aria-hidden="true"><use href="#clock"/></svg><span id="hero-hours">Victoria Park open late Fridays</span></li>
+        <li><svg aria-hidden="true"><use href="#clock"/></svg><span id="hero-hours">Danforth open daily 9am – 9pm</span></li>
         <li><svg aria-hidden="true"><use href="#star"/></svg>Family run since 1978</li>
       </ul>
     </div>
@@ -440,8 +440,8 @@ footer .key{background-image:var(--key-light);opacity:.18}
 <section class="today" aria-labelledby="today-title" style="padding:0">
   <div class="wrap">
     <h2 id="today-title">Today</h2>
-    <div class="today-loc"><strong>The Danforth</strong><span class="status is-tbc"><i aria-hidden="true"></i>Hours coming soon</span><a href="tel:+14164635144">(416) 463-5144</a></div>
-    <div class="today-loc"><strong>Victoria Park</strong><span class="status" data-vp-status><i aria-hidden="true"></i><span>Checking hours</span></span><a href="#visit">All hours</a></div>
+    <div class="today-loc"><strong>The Danforth</strong><span class="status" data-status="dan"><i aria-hidden="true"></i><span>Checking hours</span></span><a href="tel:+14164635144">(416) 463-5144</a></div>
+    <div class="today-loc"><strong>Victoria Park</strong><span class="status" data-status="vp"><i aria-hidden="true"></i><span>Checking hours</span></span><a href="#visit">All hours</a></div>
   </div>
 </section>
 
@@ -557,9 +557,10 @@ footer .key{background-image:var(--key-light);opacity:.18}
       <article class="loc reveal" aria-labelledby="loc-dan">
         <div class="map"><div class="map-fallback"><svg aria-hidden="true"><use href="#pin"/></svg>509 Danforth Ave</div><iframe loading="lazy" title="Map of the Danforth location" src="https://www.google.com/maps?q=Athens+Pastries+509+Danforth+Ave+Toronto&z=16&output=embed"></iframe></div>
         <div class="loc-info">
-          <div class="loc-top"><h3 id="loc-dan">The Danforth</h3><span class="status is-tbc"><i aria-hidden="true"></i>Hours coming soon</span></div>
+          <div class="loc-top"><h3 id="loc-dan">The Danforth</h3><span class="status" data-status="dan"><i aria-hidden="true"></i><span>Checking hours</span></span></div>
           <address class="addr">509 Danforth Ave<br>Toronto, ON M4K 1P5<br><a href="tel:+14164635144">(416) 463-5144</a></address>
           <p class="loc-note">The original, right in the heart of Greektown. Grab a seat on the patio and people watch.</p>
+          <table class="hours" data-hours="dan"><caption>Opening hours</caption><tbody></tbody></table>
           <div class="loc-btns">
             <a href="https://maps.app.goo.gl/aCnNPQv9EefKMShX8" target="_blank" rel="noopener" class="btn btn-primary btn-sm"><svg aria-hidden="true"><use href="#pin"/></svg>Get Directions<span class="sr-only"> to the Danforth location (opens Google Maps)</span></a>
             <a href="https://app.reviewflowz.com/l/3LVS7iyT5cnPYP6vD7nZqI" target="_blank" rel="noopener" class="btn btn-ghost btn-sm"><svg aria-hidden="true"><use href="#pen"/></svg>Review this spot<span class="sr-only"> (opens in a new tab)</span></a>
@@ -569,9 +570,9 @@ footer .key{background-image:var(--key-light);opacity:.18}
       <article class="loc reveal" aria-labelledby="loc-vp">
         <div class="map"><div class="map-fallback"><svg aria-hidden="true"><use href="#pin"/></svg>2567 Victoria Park Ave</div><iframe loading="lazy" title="Map of the Victoria Park location" src="https://www.google.com/maps?q=Athens+Pastries+2567+Victoria+Park+Ave+Toronto&z=16&output=embed"></iframe></div>
         <div class="loc-info">
-          <div class="loc-top"><h3 id="loc-vp">Victoria Park</h3><span class="status" data-vp-status><i aria-hidden="true"></i><span>Checking hours</span></span></div>
+          <div class="loc-top"><h3 id="loc-vp">Victoria Park</h3><span class="status" data-status="vp"><i aria-hidden="true"></i><span>Checking hours</span></span></div>
           <address class="addr">2567 Victoria Park Ave<br>Toronto, ON M1T 1A4<br><a href="tel:+14164910095">(416) 491-0095</a></address>
-          <table class="hours" id="vp-hours"><caption>Opening hours</caption><tbody></tbody></table>
+          <table class="hours" data-hours="vp"><caption>Opening hours</caption><tbody></tbody></table>
           <div class="loc-btns">
             <a href="https://maps.app.goo.gl/TCwuX8D2GxCfJ7CR6" target="_blank" rel="noopener" class="btn btn-primary btn-sm"><svg aria-hidden="true"><use href="#pin"/></svg>Get Directions<span class="sr-only"> to the Victoria Park location (opens Google Maps)</span></a>
             <a href="https://app.reviewflowz.com/l/77i1S8VaPvRvZ9Thfc8Twc" target="_blank" rel="noopener" class="btn btn-ghost btn-sm"><svg aria-hidden="true"><use href="#pen"/></svg>Review this spot<span class="sr-only"> (opens in a new tab)</span></a>
@@ -733,24 +734,36 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   show(0); setPlay(playing);
 })();
 
-// Victoria Park hours + live status (Toronto time)
+// Opening hours + live status for both locations (Toronto time)
 (() => {
   const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-  // open/close in hours; 24.5 means 12:30am the next morning
-  const hrs = {0:[9,21],1:[9,16],2:[9,16],3:[9,16],4:[9,16],5:[9,24.5],6:[9,21]};
+  // open/close in hours, Sunday first; 24.5 means 12:30am the next morning
+  const HOURS = {
+    dan: {0:[9,21],1:[9,21],2:[9,21],3:[9,21],4:[9,21],5:[9,21],6:[9,21]},
+    vp:  {0:[9,21],1:[9,16],2:[9,16],3:[9,16],4:[9,16],5:[9,24.5],6:[9,21]}
+  };
   const fmt = h => { const hh = Math.floor(h) % 24, m = Math.round((h % 1) * 60); return (hh % 12 || 12) + (m ? ':' + String(m).padStart(2,'0') : '') + (hh >= 12 ? 'pm' : 'am'); };
   const now = new Date(new Date().toLocaleString('en-US', {timeZone:'America/Toronto'}));
   const d = now.getDay(), hr = now.getHours() + now.getMinutes() / 60, prev = (d + 6) % 7;
-  const tb = document.querySelector('#vp-hours tbody');
-  [1,2,3,4,5,6,0].forEach(k => { const tr = document.createElement('tr'); if (k === d) tr.className = 'is-today';
-    tr.innerHTML = '<th scope="row">' + days[k] + '</th><td>' + fmt(hrs[k][0]) + ' – ' + fmt(hrs[k][1]) + '</td>'; tb.appendChild(tr); });
-  const late = hrs[prev][1] > 24 && hr < hrs[prev][1] - 24;
-  const open = late || (hr >= hrs[d][0] && hr < hrs[d][1]);
-  const closesAt = late ? hrs[prev][1] : hrs[d][1];
-  const txt = open ? 'Open now · until ' + fmt(closesAt)
-    : (hr < hrs[d][0] ? 'Closed · opens ' + fmt(hrs[d][0]) : 'Closed · opens tomorrow ' + fmt(hrs[(d + 1) % 7][0]));
-  document.querySelectorAll('[data-vp-status]').forEach(st => { st.classList.add(open ? 'is-open' : 'is-closed'); st.querySelector('span').textContent = txt; });
-  document.getElementById('hero-hours').textContent = 'Victoria Park: ' + txt.replace(' · ', ', ');
+  const range = h => fmt(h[0]) + ' – ' + fmt(h[1]);
+  const status = {};
+  for (const [loc, hrs] of Object.entries(HOURS)) {
+    const tb = document.querySelector('[data-hours="' + loc + '"] tbody');
+    if (tb) {
+      const same = Object.values(hrs).every(h => range(h) === range(hrs[0]));
+      const rows = same ? [['Every day', hrs[0], false]] : [1,2,3,4,5,6,0].map(k => [days[k], hrs[k], k === d]);
+      rows.forEach(([name, h, today]) => { const tr = document.createElement('tr'); if (today) tr.className = 'is-today';
+        tr.innerHTML = '<th scope="row">' + name + '</th><td>' + range(h) + '</td>'; tb.appendChild(tr); });
+    }
+    const late = hrs[prev][1] > 24 && hr < hrs[prev][1] - 24;
+    const open = late || (hr >= hrs[d][0] && hr < hrs[d][1]);
+    const closesAt = late ? hrs[prev][1] : hrs[d][1];
+    const txt = open ? 'Open now · until ' + fmt(closesAt)
+      : (hr < hrs[d][0] ? 'Closed · opens ' + fmt(hrs[d][0]) : 'Closed · opens tomorrow ' + fmt(hrs[(d + 1) % 7][0]));
+    status[loc] = txt;
+    document.querySelectorAll('[data-status="' + loc + '"]').forEach(st => { st.classList.add(open ? 'is-open' : 'is-closed'); st.querySelector('span').textContent = txt; });
+  }
+  document.getElementById('hero-hours').textContent = 'Danforth: ' + status.dan.replace(' · ', ', ');
 })();
 
 // Boat sails along the header wave as you scroll
