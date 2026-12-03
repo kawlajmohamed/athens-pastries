@@ -54,6 +54,7 @@ BACKGROUNDS = {
     "bg-home":        (".hero",       "rgba(251,246,234,.90)"),
     "bg-loukoumades": (".spotlight",  "rgba(248,236,207,.90)"),
     "bg-menu":        (".menu",       "rgba(251,246,234,.92)"),
+    "bg-story":       (".story",      "rgba(255,253,248,.90)"),
     "bg-reviews":     (".reviews",    "rgba(251,246,234,.90)"),
     "bg-catering":    (".cater-card", "rgba(10,79,73,.88)"),
     "bg-locations":   (".visit",      "rgba(255,253,248,.90)"),
