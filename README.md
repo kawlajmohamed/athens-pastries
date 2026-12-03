@@ -23,13 +23,15 @@ Name each photo after its spot on the page (jpg, png or webp):
 | Spot | File names |
 |---|---|
 | Top slideshow | `hero-loukoumades`, `hero-pies`, `hero-coffee`, `hero-cafe` |
-| Loukoumades section | `louk-cinnamon`, `louk-chocolate`, `louk-honey` |
+| Loukoumades section | `louk-honey` (shown first), `louk-cinnamon`, `louk-chocolate` |
 | Menu | `menu-loukoumades`, `menu-galaktoboureko`, `menu-bougatsa`, `menu-tiropita`, `menu-spanakopita`, `menu-kreatopita`, `menu-cheese-pocket`, `menu-greek-coffee`, `menu-freddo`, `menu-frappe` |
 | Our Story | `story` |
+| Catering page | `catering` |
 
 Spots without a photo keep their placeholder.
 
 ## Files
-- `athens-pastries-redesign.html`: the page design (edit this one for text or design changes)
-- `add_photos.py`: puts the photos into the page
+- `athens-pastries-redesign.html`: the home page design (edit this one for text or design changes)
+- `catering-content.html`: the catering page's content (it shares the home page's header, footer and styles)
+- `add_photos.py`: puts the photos into both pages and writes them to `site/`
 - `.github/workflows/publish.yml`: runs the script and publishes the site

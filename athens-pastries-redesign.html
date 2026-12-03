@@ -131,8 +131,15 @@ section{padding:var(--s6) 0}
 
 /* hero slideshow */
 .show{position:relative;border-radius:240px 240px var(--r-lg) var(--r-lg);overflow:hidden;aspect-ratio:4/4.6;box-shadow:var(--shadow);background:var(--sand)}
-.show-track{display:flex;height:100%;transition:transform 700ms var(--ease)}
-.show-slide{min-width:100%;height:100%;position:relative}
+.show-track{position:relative;height:100%}
+.show-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.4s ease,visibility 0s linear 1.4s}
+.show-slide.is-active{opacity:1;visibility:visible;transition:opacity 1.4s ease,visibility 0s}
+.show-slide .ph{transform:scale(1.06);transition:transform 7s ease-out}
+.show-slide.is-active .ph{transform:scale(1)}
+.show-dots{display:flex;justify-content:center;gap:2px;margin-top:12px;width:fit-content;margin-inline:auto}
+.show-dots button{width:30px;height:30px;border:none;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.show-dots button::before{content:"";width:8px;height:8px;border-radius:999px;background:var(--line);transition:width var(--med) var(--ease),background-color var(--med) var(--ease)}
+.show-dots button[aria-current="true"]::before{width:24px;background:var(--aegean)}
 .show-slide .ph{position:absolute;inset:0;padding-bottom:120px}
 .show-cap{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(255,253,248,.96);border-radius:var(--r);padding:16px 18px 14px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .show-cap .eyebrow{font-size:.7rem}
@@ -334,6 +341,84 @@ footer .key{background-image:var(--key-light);opacity:.18}
   .loc-info{padding:22px}
 }
 
+
+/* ---- round 6 ---- */
+.hero-media{position:relative;min-width:0}
+.hero-locs{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+.hero-locs li{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:3px}
+.hl-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin-bottom:4px}
+.hl-top strong{font-family:var(--serif);font-size:1.35rem;font-weight:600;line-height:1.1}
+.hero-locs .status{font-size:.74rem;padding:4px 10px}
+.hl-addr{color:var(--muted);font-size:.93rem}
+.hero-locs a{font-weight:800;color:var(--aegean);text-underline-offset:3px;width:fit-content;padding-block:4px}
+.filter-select{display:none}
+.filter-select select{font:inherit;font-size:16px;font-weight:700;color:var(--ink);min-height:48px;width:100%;padding:0 44px 0 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%230F6E66' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center/20px;appearance:none;-webkit-appearance:none;cursor:pointer}
+.filter-select select:focus-visible{outline:3px solid var(--honey);outline-offset:2px}
+.reviews{padding:56px 0}
+.reviews .h2{font-size:clamp(1.8rem,3.2vw,2.4rem)}
+.rev-head{margin-bottom:24px}
+.rev-grid{gap:14px}
+.rev{padding:18px 18px 16px;gap:8px;border-radius:16px}
+.rev .stars svg{width:14px;height:14px}
+.rev blockquote{font-size:1.12rem;line-height:1.35}
+.rev cite{font-size:.78rem}
+@media (max-width:900px){
+  .spot-grid{display:flex;flex-direction:column;gap:0}
+  .spot{display:contents}
+  .spot .ribbon{order:1;align-self:flex-start}
+  .spot h2{order:2;margin:12px 0 18px}
+  .spot-img{order:3;width:100%;aspect-ratio:4/3;margin-bottom:22px}
+  .seg-label{order:4;margin-bottom:8px}
+  .seg{order:5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;margin-bottom:16px}
+  .seg button{padding:0 6px;font-size:.92rem}
+  #louk-desc{order:6;min-height:0;margin-bottom:22px}
+  .mini-quote{order:7}
+}
+@media (max-width:600px){
+  .filters{display:none}
+  .filter-select{display:flex;flex-direction:column;align-items:stretch;gap:6px;text-align:left;margin:24px auto 10px;max-width:420px}
+  .filter-select span{font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+}
+@media (max-width:560px){
+  .hero-locs{grid-template-columns:1fr}
+  .rev-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:0 20px 8px;scroll-padding-inline:20px;scrollbar-width:none}
+  .rev-grid::-webkit-scrollbar{display:none}
+  .rev{flex:0 0 80%;scroll-snap-align:start}
+}
+
+/* ---- catering page ---- */
+.back{display:flex;width:fit-content;align-items:center;gap:8px;min-height:44px;font-weight:700;color:var(--aegean);text-decoration:none;margin-bottom:8px}
+.back svg{width:18px;height:18px}
+.cp-hero{padding:var(--s5) 0}
+.cp-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.cp-hero h1{font-size:clamp(2.4rem,5vw,4rem);margin:12px 0 18px}
+.cp-hero .lead{font-size:1.1rem}
+.cp-img{border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/3.4;box-shadow:var(--shadow)}
+.cp-img .ph{height:100%}
+.cp-what{background:var(--paper)}
+.cp-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;margin-top:28px}
+.cp-cols li{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 20px}
+.cp-cols h3{font-size:1.5rem;margin-bottom:6px}
+.cp-cols p{color:var(--muted)}
+.cp-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;margin-top:28px;counter-reset:step}
+.cp-steps li{counter-increment:step;display:flex;gap:14px;align-items:flex-start}
+.cp-steps li::before{content:counter(step);flex:none;width:40px;height:40px;border-radius:50%;background:var(--aegean);color:#fff;display:grid;place-items:center;font-weight:800}
+.cp-steps strong{display:block;font-size:1.02rem;margin-bottom:2px}
+.cp-steps p{color:var(--muted);font-size:.95rem}
+.cp-contact{background:var(--bg)}
+.cp-locs{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:28px}
+.cp-loc{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px 28px;display:flex;flex-direction:column;gap:14px}
+.cp-loc h3{font-size:1.9rem}
+.cp-lines{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;align-items:baseline}
+.cp-lines dt{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.cp-lines dd{font-size:1.05rem;font-weight:600;overflow-wrap:anywhere}
+.cp-lines a{color:var(--aegean);font-weight:800;text-underline-offset:3px}
+@media (max-width:900px){
+  .cp-grid,.cp-locs{grid-template-columns:1fr}
+  .cp-grid{gap:32px}
+  .cp-cols,.cp-steps{grid-template-columns:1fr}
+}
+
 /* ============ 17. Reduced motion ============ */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -384,6 +469,7 @@ footer .key{background-image:var(--key-light);opacity:.18}
         <li><a href="#story">Our Story</a></li>
         <li><a href="#reviews">Reviews</a></li>
         <li><a href="#locations">Locations</a></li>
+        <li><a href="catering.html">Catering</a></li>
         <li><a href="#connect">Connect</a></li>
       </ul>
     </nav>
@@ -392,7 +478,7 @@ footer .key{background-image:var(--key-light);opacity:.18}
     </div>
   </div>
   <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
-    <a href="#top">Home</a><a href="#menu">Menu</a><a href="#story">Our Story</a><a href="#reviews">Reviews</a><a href="#locations">Locations</a><a href="#connect">Connect</a>
+    <a href="#top">Home</a><a href="#menu">Menu</a><a href="#story">Our Story</a><a href="#reviews">Reviews</a><a href="#locations">Locations</a><a href="catering.html">Catering</a><a href="#connect">Connect</a>
   </nav>
   <div class="voyage" aria-hidden="true">
     <svg class="sea" viewBox="0 0 1200 14" preserveAspectRatio="none"><path d="M0 7 Q 37.5 -1 75 7 T 150 7 T 225 7 T 300 7 T 375 7 T 450 7 T 525 7 T 600 7 T 675 7 T 750 7 T 825 7 T 900 7 T 975 7 T 1050 7 T 1125 7 T 1200 7" fill="none" stroke="#B9DCD6" stroke-width="2"/></svg>
@@ -407,64 +493,53 @@ footer .key{background-image:var(--key-light);opacity:.18}
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div class="hero-copy reveal">
-      <p class="greet" lang="el-Latn">Kalós írthate <span lang="en"><span lang="el">Καλώς ήρθατε</span> · welcome in</span></p>
       <h1 id="hero-title">Loukoumades, flaky pies and a <em>warm welcome</em></h1>
       <p>We've been frying loukoumades and baking golden spanakopita in Toronto since 1978. Pull up a chair, grab a Greek coffee and stay a while.</p>
-      <div class="hero-btns">
-        <a href="#menu" class="btn btn-primary">Explore the Menu<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        <a href="#menu" class="btn btn-ghost" id="fav-btn"><svg aria-hidden="true" style="color:var(--honey)"><use href="#heart"/></svg>See Fan Favourites</a>
-      </div>
-      <ul class="facts">
-        <li><svg aria-hidden="true"><use href="#pin"/></svg>2 Toronto locations</li>
-        <li><svg aria-hidden="true"><use href="#clock"/></svg><span id="hero-hours">Danforth open daily 9am – 9pm</span></li>
-        <li><svg aria-hidden="true"><use href="#star"/></svg>Family run since 1978</li>
+      <ul class="hero-locs" aria-label="Our two locations">
+        <li>
+          <div class="hl-top"><strong>The Danforth</strong><span class="status" data-status="dan"><i aria-hidden="true"></i><span>Checking hours</span></span></div>
+          <span class="hl-addr">509 Danforth Ave</span>
+          <a href="tel:+14164635144">(416) 463-5144</a>
+        </li>
+        <li>
+          <div class="hl-top"><strong>Victoria Park</strong><span class="status" data-status="vp"><i aria-hidden="true"></i><span>Checking hours</span></span></div>
+          <span class="hl-addr">2567 Victoria Park Ave</span>
+          <a href="tel:+14164910095">(416) 491-0095</a>
+        </li>
       </ul>
     </div>
 
-    <div class="reveal" style="position:relative">
+    <div class="reveal hero-media">
       <div class="since" aria-hidden="true"><div><span>Since</span><br><b>1978</b></div></div>
       <div class="show" role="region" aria-roledescription="carousel" aria-label="Photos from Athens Pastries">
         <div class="show-track">
-          <div class="show-slide" role="group" aria-roledescription="slide" aria-label="1 of 4"><div class="ph"><svg aria-hidden="true"><use href="#camera"/></svg>Photo: honey loukoumades</div><div class="show-cap"><div><span class="eyebrow">Fan favourite</span><h3>Loukoumades, fried fresh all day</h3></div></div></div>
+          <div class="show-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 4"><div class="ph"><svg aria-hidden="true"><use href="#camera"/></svg>Photo: honey loukoumades</div><div class="show-cap"><div><span class="eyebrow">Fan favourite</span><h3>Loukoumades, fried fresh all day</h3></div></div></div>
           <div class="show-slide" role="group" aria-roledescription="slide" aria-label="2 of 4"><div class="ph t2"><svg aria-hidden="true"><use href="#camera"/></svg>Photo: spanakopita and tiropita</div><div class="show-cap"><div><span class="eyebrow">Straight from the oven</span><h3>Flaky pies in golden phyllo</h3></div></div></div>
           <div class="show-slide" role="group" aria-roledescription="slide" aria-label="3 of 4"><div class="ph t3"><svg aria-hidden="true"><use href="#camera"/></svg>Photo: Greek coffee and a Freddo</div><div class="show-cap"><div><span class="eyebrow">Hot or iced</span><h3>Real Greek coffee, made right</h3></div></div></div>
           <div class="show-slide" role="group" aria-roledescription="slide" aria-label="4 of 4"><div class="ph t4"><svg aria-hidden="true"><use href="#camera"/></svg>Photo: the café on the Danforth</div><div class="show-cap"><div><span class="eyebrow">Since 1978</span><h3>A Danforth favourite for over 40 years</h3></div></div></div>
         </div>
       </div>
-      <div class="show-ctrl">
-        <span class="show-num" aria-hidden="true">1 / 4</span>
-        <button class="icon-btn" id="show-prev" aria-label="Previous photo"><svg aria-hidden="true"><use href="#chevl"/></svg></button>
-        <button class="icon-btn" id="show-play" aria-label="Pause slideshow"><svg aria-hidden="true"><use href="#pause"/></svg></button>
-        <button class="icon-btn" id="show-next" aria-label="Next photo"><svg aria-hidden="true"><use href="#chev"/></svg></button>
-      </div>
+      <div class="show-dots" aria-label="Choose a photo"></div>
     </div>
   </div>
 </section>
 
-<!-- TODAY: hours up front -->
-<section class="today" aria-labelledby="today-title" style="padding:0">
-  <div class="wrap">
-    <h2 id="today-title">Today</h2>
-    <div class="today-loc"><strong>The Danforth</strong><span class="status" data-status="dan"><i aria-hidden="true"></i><span>Checking hours</span></span><a href="tel:+14164635144">(416) 463-5144</a></div>
-    <div class="today-loc"><strong>Victoria Park</strong><span class="status" data-status="vp"><i aria-hidden="true"></i><span>Checking hours</span></span><a href="#locations">All hours</a></div>
-  </div>
-</section>
 
 <div class="key" aria-hidden="true"></div>
 
 <!-- LOUKOUMADES -->
 <section id="loukoumades" class="spotlight" aria-labelledby="louk-title">
   <div class="wrap spot-grid">
-    <div class="spot-img reveal"><div class="ph" id="louk-img"><svg aria-hidden="true"><use href="#camera"/></svg><span>Photo: loukoumades with cinnamon</span></div></div>
+    <div class="spot-img reveal"><div class="ph" id="louk-img"><svg aria-hidden="true"><use href="#camera"/></svg><span>Photo: loukoumades with honey</span></div></div>
     <div class="spot reveal">
       <span class="ribbon">Our most loved treat</span>
       <h2 id="louk-title">The loukoumades everyone talks about</h2>
-      <p id="louk-desc" aria-live="polite">Little golden dough balls, fried fresh, soaked in honey and dusted with cinnamon. Crispy on the outside, soft and fluffy on the inside. Order a dozen to share, or don't. We won't tell.</p>
+      <p id="louk-desc" aria-live="polite">The classic. Warm puffs with nothing but a generous pour of honey, just like they make them in Greece.</p>
       <p class="seg-label" id="top-label">Pick a topping</p>
       <div class="seg" role="group" aria-labelledby="top-label">
-        <button aria-pressed="true" data-top="cinnamon">Cinnamon</button>
+        <button aria-pressed="true" data-top="honey">Just Honey</button>
+        <button aria-pressed="false" data-top="cinnamon">Cinnamon</button>
         <button aria-pressed="false" data-top="chocolate">Chocolate</button>
-        <button aria-pressed="false" data-top="honey">Just Honey</button>
       </div>
       <figure class="mini-quote"><div class="stars" role="img" aria-label="5 out of 5 stars" style="margin-bottom:8px"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div><blockquote>“Perfectly golden brown and glazed with honey.”</blockquote><small>Yelp review</small></figure>
     </div>
@@ -485,6 +560,15 @@ footer .key{background-image:var(--key-light);opacity:.18}
       <button aria-pressed="false" data-filter="savoury">Savoury Pies</button>
       <button aria-pressed="false" data-filter="drinks">Coffee and Drinks</button>
     </div>
+    <label class="filter-select" for="menu-select"><span>Show</span>
+      <select id="menu-select">
+        <option value="all">Everything</option>
+        <option value="fav">Fan Favourites</option>
+        <option value="sweet">Sweets</option>
+        <option value="savoury">Savoury Pies</option>
+        <option value="drinks">Coffee and Drinks</option>
+      </select>
+    </label>
     <p class="menu-count" id="menu-count" aria-live="polite">Showing all 10 items</p>
     </div>
     <ul class="grid">
@@ -545,11 +629,10 @@ footer .key{background-image:var(--key-light);opacity:.18}
       <div>
         <span class="eyebrow">Catering</span>
         <h2 id="cater-title">Having people over? We've got the pastries covered.</h2>
-        <p>Trays of spanakopita, tiropita and loukoumades for birthdays, office lunches and family get-togethers. Give us a call or send us an email.</p>
+        <p>Trays of spanakopita, tiropita and loukoumades for birthdays, office lunches and family get-togethers.</p>
       </div>
       <div class="cater-actions">
-        <a href="tel:+14164635144" class="btn btn-honey"><svg aria-hidden="true"><use href="#phone"/></svg>Call About Catering</a>
-        <a href="mailto:info@athenspastries.com?subject=Catering%20enquiry" class="btn btn-ghost-light"><svg aria-hidden="true"><use href="#mail"/></svg>Email Us</a>
+        <a href="catering.html" class="btn btn-honey">See Catering<svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </div>
   </div>
@@ -596,8 +679,8 @@ footer .key{background-image:var(--key-light);opacity:.18}
 <section class="follow" id="connect" aria-labelledby="follow-title">
   <div class="wrap center">
     <div class="sec-head">
-    <span class="eyebrow">Follow along</span>
-    <h2 class="h2" id="follow-title">Come hang out online too</h2>
+    <span class="eyebrow">Connect</span>
+    <h2 class="h2" id="follow-title">Follow us online</h2>
     <p class="lead">Fresh batches, behind the scenes and a lot of honey. Follow us so you never miss a tray.</p>
     </div>
     <ul class="socials">
@@ -674,13 +757,15 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { set(false); btn.focus(); } });
 })();
 
-// Menu filters
+// Menu filters: buttons on laptops, dropdown on phones
 (() => {
   const btns = [...document.querySelectorAll('.filters button')], cards = [...document.querySelectorAll('.grid .card')];
-  const count = document.getElementById('menu-count');
+  const count = document.getElementById('menu-count'), select = document.getElementById('menu-select');
+  if (!count) return;
   const names = {all:'all', fav:'fan favourites', sweet:'sweets', savoury:'savoury pies', drinks:'coffee and drinks'};
-  window.filterMenu = f => {
+  const filterMenu = f => {
     btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === f));
+    if (select) select.value = f;
     let n = 0;
     cards.forEach(c => {
       const show = f === 'all' || (f === 'fav' ? c.hasAttribute('data-fav') : c.dataset.cat === f);
@@ -689,18 +774,19 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     count.textContent = f === 'all' ? 'Showing all ' + n + ' items' : 'Showing ' + n + ' ' + names[f];
   };
   btns.forEach(b => b.addEventListener('click', () => filterMenu(b.dataset.filter)));
-  document.getElementById('fav-btn').addEventListener('click', () => filterMenu('fav'));
+  if (select) select.addEventListener('change', () => filterMenu(select.value));
 })();
 
 // Loukoumades toppings
 (() => {
+  const img = document.getElementById('louk-img'), desc = document.getElementById('louk-desc');
+  if (!img) return;
   const tops = {
+    honey:['Photo: loukoumades with honey','The classic. Warm puffs with nothing but a generous pour of honey, just like they make them in Greece.'],
     cinnamon:['Photo: loukoumades with cinnamon','Little golden dough balls, fried fresh, soaked in honey and dusted with cinnamon. Crispy on the outside, soft and fluffy on the inside. Order a dozen to share, or don\'t. We won\'t tell.'],
-    chocolate:['Photo: loukoumades with chocolate','Same golden loukoumades, finished with a drizzle of chocolate. A little extra, in the best way. Perfect with a cold Freddo.'],
-    honey:['Photo: loukoumades with honey','The classic. Warm puffs with nothing but a generous pour of honey, just like they make them in Greece.']
+    chocolate:['Photo: loukoumades with chocolate','Same golden loukoumades, finished with a drizzle of chocolate. A little extra, in the best way. Perfect with a cold Freddo.']
   };
-  const img = document.getElementById('louk-img'), label = img.querySelector('span'), desc = document.getElementById('louk-desc');
-  const btns = document.querySelectorAll('.seg button');
+  const label = img.querySelector('span'), btns = document.querySelectorAll('.seg button');
   btns.forEach(b => b.addEventListener('click', () => {
     btns.forEach(x => x.setAttribute('aria-pressed', x === b));
     img.style.opacity = .35;
@@ -723,26 +809,26 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('[data-count]').forEach(el => co.observe(el));
 })();
 
-// Hero slideshow: pausable, pauses on hover/focus, no autoplay under reduced motion
+// Hero slideshow: slow crossfade, pauses while hovered or focused or when the tab is hidden
 (() => {
-  const root = document.querySelector('.show'), track = root.querySelector('.show-track'), n = track.children.length;
-  const playBtn = document.getElementById('show-play');
-  let k = 0, tm = null, playing = !reduce, hold = false;
+  const root = document.querySelector('.show'), dots = document.querySelector('.show-dots');
+  if (!root || !dots) return;
+  const slides = [...root.querySelectorAll('.show-slide')], n = slides.length;
+  let k = 0, tm = null, hover = false;
+  dots.innerHTML = slides.map((_, i) => '<button type="button" aria-label="Show photo ' + (i + 1) + ' of ' + n + '"></button>').join('');
   const show = j => {
-    k = (j + n) % n; track.style.transform = 'translateX(-' + (k * 100) + '%)';
-    [...track.children].forEach((s, i) => { s.setAttribute('aria-hidden', i !== k); s.inert = i !== k; });
-    root.parentNode.querySelector('.show-num').textContent = (k + 1) + ' / ' + n;
+    k = (j + n) % n;
+    slides.forEach((s, i) => { s.classList.toggle('is-active', i === k); s.setAttribute('aria-hidden', i !== k); });
+    [...dots.children].forEach((d, i) => d.setAttribute('aria-current', i === k));
   };
-  const tick = () => { clearInterval(tm); if (playing && !hold) tm = setInterval(() => show(k + 1), 5000); };
-  const setPlay = p => { playing = p; playBtn.setAttribute('aria-label', p ? 'Pause slideshow' : 'Play slideshow'); playBtn.querySelector('use').setAttribute('href', p ? '#pause' : '#play'); tick(); };
-  document.getElementById('show-prev').onclick = () => { show(k - 1); tick(); };
-  document.getElementById('show-next').onclick = () => { show(k + 1); tick(); };
-  playBtn.onclick = () => setPlay(!playing);
-  root.addEventListener('mouseenter', () => { hold = true; tick(); }); root.addEventListener('mouseleave', () => { hold = false; tick(); });
-  root.addEventListener('focusin', () => { hold = true; tick(); }); root.addEventListener('focusout', () => { hold = false; tick(); });
-  let x0 = 0; track.addEventListener('touchstart', e => x0 = e.touches[0].clientX, {passive:true});
-  track.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { show(k + (dx < 0 ? 1 : -1)); tick(); } });
-  show(0); setPlay(playing);
+  const tick = () => { clearInterval(tm); if (!reduce && !hover && !document.hidden) tm = setInterval(() => show(k + 1), 5500); };
+  dots.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { show([...dots.children].indexOf(b)); tick(); } });
+  root.addEventListener('mouseenter', () => { hover = true; tick(); }); root.addEventListener('mouseleave', () => { hover = false; tick(); });
+  dots.addEventListener('focusin', () => { hover = true; tick(); }); dots.addEventListener('focusout', () => { hover = false; tick(); });
+  document.addEventListener('visibilitychange', tick);
+  let x0 = 0; root.addEventListener('touchstart', e => x0 = e.touches[0].clientX, {passive:true});
+  root.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { show(k + (dx < 0 ? 1 : -1)); tick(); } });
+  show(0); tick();
 })();
 
 // Opening hours + live status for both locations (Toronto time)
@@ -773,7 +859,6 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     status[loc] = txt;
     document.querySelectorAll('[data-status="' + loc + '"]').forEach(st => { st.classList.add(open ? 'is-open' : 'is-closed'); st.querySelector('span').textContent = txt; });
   }
-  document.getElementById('hero-hours').textContent = 'Danforth: ' + status.dan.replace(' · ', ', ');
 })();
 
 // Boat sails along the header wave as you scroll

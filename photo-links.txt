@@ -23,6 +23,7 @@
  menu-freddo:https://i.pinimg.com/1200x/6c/b2/10/6cb210def26ae0fbda42a86a72d59eab.jpg
  menu-frappe:https://i.pinimg.com/736x/ee/c7/47/eec747ea34ad9a90bdd652abb64f3c2d.jpg
  story:https://i.pinimg.com/736x/35/f5/7c/35f57c7cdbc01426cb1e14ac6464b2e2.jpg
+# catering:
 
 # --- Section backgrounds (optional) ---
 # Patterns or textures behind a whole section. A soft veil is laid over them

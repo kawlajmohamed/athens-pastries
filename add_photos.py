@@ -9,7 +9,7 @@ HOW TO USE
    below, e.g. photos/menu-spanakopita.jpg  (jpg, jpeg, png or webp).
    You don't need all of them: any slot without a photo keeps its placeholder.
 4. Run:   python3 add_photos.py
-5. Open athens-pastries-with-photos.html in your browser.
+5. Open site/index.html in your browser (site/catering.html is the catering page).
 
 Re-run it any time you add or swap a photo. It always starts from the
 original page, so nothing gets added twice.
@@ -22,7 +22,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PAGE_IN = HERE / "athens-pastries-redesign.html"
-PAGE_OUT = HERE / "athens-pastries-with-photos.html"
+CATER_IN = HERE / "catering-content.html"
+SITE = HERE / "site"
+PAGE_OUT = SITE / "index.html"
+CATER_OUT = SITE / "catering.html"
 PHOTOS = HERE / "photos"
 LINKS = HERE / "photo-links.txt"
 
@@ -32,7 +35,7 @@ SLOTS = {
     "hero-pies":            ("spanakopita and tiropita",          "Spanakopita and tiropita fresh from the oven", 1400),
     "hero-coffee":          ("Greek coffee and a Freddo",         "Greek coffee and a Freddo cappuccino", 1400),
     "hero-cafe":            ("the café on the Danforth",          "The Athens Pastries café on the Danforth", 1400),
-    "louk-cinnamon":        ("loukoumades with cinnamon",         "Loukoumades with honey and cinnamon", 1200),
+    "louk-honey":           ("loukoumades with honey",            "Loukoumades with honey", 1200),
     "menu-loukoumades":     ("Loukoumades",                       "Loukoumades", 800),
     "menu-galaktoboureko":  ("Galaktoboureko",                    "Galaktoboureko", 800),
     "menu-bougatsa":        ("Bougatsa",                          "Bougatsa", 800),
@@ -44,16 +47,18 @@ SLOTS = {
     "menu-freddo":          ("Freddo Cappuccino",                 "Freddo cappuccino", 800),
     "menu-frappe":          ("Frappé and lattes",                 "Frappé and lattes", 800),
     "story":                ("the family or the café counter",    "The family behind the counter at Athens Pastries", 1200),
+    "catering":             ("catering trays",                    "Trays of Greek pies and pastries for catering", 1200),
 }
-# extra loukoumades photos used by the Chocolate / Just Honey buttons
-TOPPINGS = {"louk-chocolate": "chocolate", "louk-honey": "honey"}
+# extra loukoumades photos used by the Cinnamon / Chocolate buttons (Just Honey is shown first)
+LOUK_MAIN = "louk-honey"
+TOPPINGS = {"louk-cinnamon": "cinnamon", "louk-chocolate": "chocolate"}
 
 # section backgrounds: name -> (section the photo goes behind, writing that gets a solid card,
 #                                small labels that get a solid pill, card style)
 # The photo shows at full strength; only the writing sits on a card so it stays readable.
 BACKGROUNDS = {
-    "bg-home":        (".hero",      ".hero .hero-copy",                     ".hero .show-num",            "light"),
-    "bg-loukoumades": (".spotlight", ".spotlight .spot",                     "",                           "light"),
+    "bg-home":        (".hero",      ".hero .hero-copy",                     ".hero .show-dots",            "light"),
+    "bg-loukoumades": (".spotlight", ".spotlight .spot-grid",                "",                           "light"),
     "bg-menu":        (".menu",      ".menu .sec-head",                      "",                           "light"),
     "bg-story":       (".story",     ".story .story-grid > div:last-child",  "",                           "light"),
     "bg-reviews":     (".reviews",   ".reviews .rev-head",                   "",                           "light"),
@@ -136,6 +141,16 @@ def main():
         sys.exit(f"Can't find {PAGE_IN.name}. Put it in the same folder as this script.")
     PHOTOS.mkdir(exist_ok=True)
     html = PAGE_IN.read_text(encoding="utf-8")
+    # the catering page reuses the home page's header, footer and styles around its own content
+    cater = None
+    if CATER_IN.exists():
+        cater = html
+        a, b = cater.index('<main id="main">') + len('<main id="main">'), cater.index("</main>")
+        cater = cater[:a] + "\n" + CATER_IN.read_text(encoding="utf-8") + "\n" + cater[b:]
+        cater = re.sub(r"<title>[^<]*</title>", "<title>Catering | Athens Pastries</title>", cater, count=1)
+        # links to home-page sections need the page name in front of them
+        cater = re.sub(r'(<a\b[^>]*?\bhref=")#top"', r'\1index.html"', cater)
+        cater = re.sub(r'(<a\b[^>]*?\bhref=")#(?!main")', r"\1index.html#", cater)
     for name, url in read_links().items():
         if name not in SLOTS and name not in TOPPINGS and name not in BACKGROUNDS:
             print(f"  ! '{name}' in photo-links.txt isn't a known photo name, skipped.")
@@ -175,16 +190,18 @@ def main():
         uri = to_data_uri(p, w)
         extra = ""
         if louk_id:
-            extra = f' data-cinnamon="{uri}"' + topping_attrs
+            extra = f' data-{LOUK_MAIN.split("-")[1]}="{uri}"' + topping_attrs
         lazy = "" if slot.startswith("hero-") else ' loading="lazy"'
         return f'<div class="ph has-img{cls}"{louk_id}{extra}><img src="{uri}" alt="{alt}"{lazy}></div>'
 
     html = ph.sub(swap, html)
-    if topping_attrs and "louk-cinnamon" not in used:
+    if cater:
+        cater = ph.sub(swap, cater)
+    if topping_attrs and LOUK_MAIN not in used:
         for slot in TOPPINGS:
             if slot in used:
                 used.remove(slot)
-        print("  ! The Chocolate / Just Honey photos only show once there's a louk-cinnamon photo too (it's the one shown first). Add one and run again.")
+        print(f"  ! The Cinnamon / Chocolate photos only show once there's a {LOUK_MAIN} photo too (it's the one shown first). Add one and run again.")
 
     css = (".ph.has-img{padding:0}.ph.has-img::after{display:none}"
            ".ph.has-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}")
@@ -203,9 +220,14 @@ def main():
             css += f"\n{pills}{{{CARD[style]};width:fit-content;margin-inline:auto;padding:6px 14px;border-radius:999px}}"
     html = html.replace("</style>", css + "\n</style>", 1)
 
+    SITE.mkdir(exist_ok=True)
     PAGE_OUT.write_text(html, encoding="utf-8")
     kb = PAGE_OUT.stat().st_size // 1024
-    print(f"Added {len(used)} photo(s). Saved {PAGE_OUT.name} ({kb} KB).")
+    print(f"Added {len(set(used))} photo(s). Saved site/index.html ({kb} KB).")
+    if cater:
+        cater = cater.replace("</style>", css + "\n</style>", 1)
+        CATER_OUT.write_text(cater, encoding="utf-8")
+        print(f"Saved site/catering.html ({CATER_OUT.stat().st_size // 1024} KB).")
     if missing:
         print("Still placeholders (add these to the photos folder if you want them):")
         for s in sorted(set(missing)):

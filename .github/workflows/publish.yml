@@ -24,7 +24,7 @@ jobs:
           python-version: "3.12"
       - run: pip install pillow
       - run: python add_photos.py
-      - run: mkdir -p _site && cp athens-pastries-with-photos.html _site/index.html
+      - run: mkdir -p _site && cp -r site/. _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
