@@ -749,8 +749,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   for (const [loc, hrs] of Object.entries(HOURS)) {
     const tb = document.querySelector('[data-hours="' + loc + '"] tbody');
     if (tb) {
-      const same = Object.values(hrs).every(h => range(h) === range(hrs[0]));
-      const rows = same ? [['Every day', hrs[0], false]] : [1,2,3,4,5,6,0].map(k => [days[k], hrs[k], k === d]);
+      const rows = [1,2,3,4,5,6,0].map(k => [days[k], hrs[k], k === d]);
       rows.forEach(([name, h, today]) => { const tr = document.createElement('tr'); if (today) tr.className = 'is-today';
         tr.innerHTML = '<th scope="row">' + name + '</th><td>' + range(h) + '</td>'; tb.appendChild(tr); });
     }
