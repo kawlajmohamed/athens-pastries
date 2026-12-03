@@ -5,21 +5,21 @@
 # A photo uploaded to the photos folder with the same name wins over a link.
 # Lines starting with # are ignored. Delete the # before a line to use it.
 
-# hero-loukoumades:
-# hero-pies:
-# hero-coffee:
-# hero-cafe:
-# louk-cinnamon:
-# louk-chocolate:
-# louk-honey:
-# menu-loukoumades:
-# menu-galaktoboureko:
-# menu-bougatsa:
-# menu-tiropita:
-# menu-spanakopita:
-# menu-kreatopita:
-# menu-cheese-pocket:
-# menu-greek-coffee:
-# menu-freddo:
-# menu-frappe:
-# story:
+ hero-loukoumades:https://i.pinimg.com/736x/c6/4e/42/c64e42e9629cf08b97bb3787d3748c46.jpg
+ hero-pies:https://i.pinimg.com/1200x/ba/77/55/ba77551929b595c6011d24221f548935.jpg
+ hero-coffee:https://i.pinimg.com/1200x/aa/7b/40/aa7b4084b187decf8a0b04d57713c21b.jpg
+ hero-cafe:https://i0.wp.com/globaltorontoeats.com/wp-content/uploads/2021/01/PXL_20210109_185002011.jpg?fit=1008%2C756&ssl=1
+ louk-cinnamon:https://cdn.donnahaycdn.com.au/images/content-images/cinnamon-doughnut-puffs.jpg
+ louk-chocolate:https://i.pinimg.com/1200x/58/73/d9/5873d9959a8222d4ccb0bc88c279cd36.jpg
+ louk-honey:https://i.pinimg.com/736x/20/9d/cf/209dcf21496c1ded9e02570bf253ba55.jpg
+ menu-loukoumades:https://i.pinimg.com/1200x/4b/e9/0a/4be90a14735d935fecb878867b2033b3.jpg
+ menu-galaktoboureko:https://i.pinimg.com/236x/3b/ba/e6/3bbae682c5d438590117491e64ce33ea.jpg
+ menu-bougatsa:https://i.pinimg.com/1200x/18/18/db/1818db4410e84e71813b4cdf9f64169b.jpg
+ menu-tiropita:https://i.pinimg.com/1200x/27/e5/8b/27e58babcb07413e5cf692bee7047fb3.jpg
+ menu-spanakopita:https://i.pinimg.com/1200x/82/ee/c0/82eec0d4c182bbdab01f22c7e18fe9e0.jpg
+ menu-kreatopita:https://i.pinimg.com/736x/b6/83/80/b68380cb9310a3b922d3999418b69477.jpg
+ menu-cheese-pocket:https://i.pinimg.com/736x/90/b3/6c/90b36cd2cb64553f4457151af2b5199f.jpg
+ menu-greek-coffee:https://i.pinimg.com/1200x/aa/7b/40/aa7b4084b187decf8a0b04d57713c21b.jpg
+ menu-freddo:https://i.pinimg.com/1200x/6c/b2/10/6cb210def26ae0fbda42a86a72d59eab.jpg
+ menu-frappe:https://i.pinimg.com/736x/ee/c7/47/eec747ea34ad9a90bdd652abb64f3c2d.jpg
+ story:https://i.pinimg.com/736x/35/f5/7c/35f57c7cdbc01426cb1e14ac6464b2e2.jpg
