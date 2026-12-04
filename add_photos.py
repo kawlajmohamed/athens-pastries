@@ -31,23 +31,23 @@ LINKS = HERE / "photo-links.txt"
 
 # file name in /photos  ->  (placeholder text on the page, alt text for the photo, max width in px)
 SLOTS = {
-    "hero-loukoumades":     ("honey loukoumades",                 "Honey-soaked loukoumades", 1400),
-    "hero-pies":            ("spanakopita and tiropita",          "Spanakopita and tiropita fresh from the oven", 1400),
-    "hero-coffee":          ("Greek coffee and a Freddo",         "Greek coffee and a Freddo cappuccino", 1400),
-    "hero-cafe":            ("the café on the Danforth",          "The Athens Pastries café on the Danforth", 1400),
-    "louk-honey":           ("loukoumades with honey",            "Loukoumades with honey", 1200),
-    "menu-loukoumades":     ("Loukoumades",                       "Loukoumades", 800),
-    "menu-galaktoboureko":  ("Galaktoboureko",                    "Galaktoboureko", 800),
-    "menu-bougatsa":        ("Bougatsa",                          "Bougatsa", 800),
-    "menu-tiropita":        ("Tiropita",                          "Tiropita", 800),
-    "menu-spanakopita":     ("Spanakopita",                       "Spanakopita", 800),
-    "menu-kreatopita":      ("Kreatopita",                        "Kreatopita", 800),
-    "menu-cheese-pocket":   ("Cheese Pocket",                     "Cheese pocket", 800),
-    "menu-greek-coffee":    ("Greek Coffee",                      "Greek coffee", 800),
-    "menu-freddo":          ("Freddo Cappuccino",                 "Freddo cappuccino", 800),
-    "menu-frappe":          ("Frappé and lattes",                 "Frappé and lattes", 800),
-    "story":                ("the family or the café counter",    "The family behind the counter at Athens Pastries", 1200),
-    "catering":             ("catering trays",                    "Trays of Greek pies and pastries for catering", 1200),
+    "hero-loukoumades":     ("honey loukoumades",                 "Honey-soaked loukoumades", 1200),
+    "hero-pies":            ("spanakopita and tiropita",          "Spanakopita and tiropita fresh from the oven", 1200),
+    "hero-coffee":          ("Greek coffee and a Freddo",         "Greek coffee and a Freddo cappuccino", 1200),
+    "hero-cafe":            ("the café on the Danforth",          "The Athens Pastries café on the Danforth", 1200),
+    "louk-honey":           ("loukoumades with honey",            "Loukoumades with honey", 1000),
+    "menu-loukoumades":     ("Loukoumades",                       "Loukoumades", 600),
+    "menu-galaktoboureko":  ("Galaktoboureko",                    "Galaktoboureko", 600),
+    "menu-bougatsa":        ("Bougatsa",                          "Bougatsa", 600),
+    "menu-tiropita":        ("Tiropita",                          "Tiropita", 600),
+    "menu-spanakopita":     ("Spanakopita",                       "Spanakopita", 600),
+    "menu-kreatopita":      ("Kreatopita",                        "Kreatopita", 600),
+    "menu-cheese-pocket":   ("Cheese Pocket",                     "Cheese pocket", 600),
+    "menu-greek-coffee":    ("Greek Coffee",                      "Greek coffee", 600),
+    "menu-freddo":          ("Freddo Cappuccino",                 "Freddo cappuccino", 600),
+    "menu-frappe":          ("Frappé and lattes",                 "Frappé and lattes", 600),
+    "story":                ("the family or the café counter",    "The family behind the counter at Athens Pastries", 1000),
+    "catering":             ("catering trays",                    "Trays of Greek pies and pastries for catering", 1000),
 }
 # extra loukoumades photos used by the Cinnamon / Chocolate buttons (Just Honey is shown first)
 LOUK_MAIN = "louk-honey"
@@ -124,7 +124,7 @@ def find_photo(name):
     return None
 
 
-def to_data_uri(raw, max_w, quality=80):
+def to_data_uri(raw, max_w, quality=72):
     if Image is None:
         mime = "image/png" if raw[:4] == b"\x89PNG" else "image/webp" if raw[8:12] == b"WEBP" else "image/jpeg"
         return f"data:{mime};base64," + base64.b64encode(raw).decode()
@@ -172,7 +172,7 @@ def main():
     for slot, key in TOPPINGS.items():
         p = find_photo(slot)
         if p:
-            topping_attrs += f' data-{key}="{to_data_uri(p, 1200)}"'
+            topping_attrs += f' data-{key}="{to_data_uri(p, 1000)}"'
             used.append(slot)
         else:
             missing.append(slot)
@@ -210,7 +210,7 @@ def main():
         if not raw:
             continue
         used.append(slot)
-        uri = to_data_uri(raw, 1800, quality=78)
+        uri = to_data_uri(raw, 1400, quality=64)
         css += (f"\n{sel}{{background:url('{uri}') center/cover no-repeat}}"
                 f"\n{sel}::before{{display:none}}")
         if cards:
