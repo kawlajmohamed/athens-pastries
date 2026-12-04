@@ -132,8 +132,8 @@ def to_data_uri(raw, max_w, quality=72):
     if im.width > max_w:
         im = im.resize((max_w, round(im.height * max_w / im.width)), Image.LANCZOS)
     buf = io.BytesIO()
-    im.save(buf, "JPEG", quality=quality, optimize=True, progressive=True)
-    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+    im.save(buf, "WEBP", quality=quality, method=6)
+    return "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
 def main():
@@ -210,7 +210,7 @@ def main():
         if not raw:
             continue
         used.append(slot)
-        uri = to_data_uri(raw, 1400, quality=64)
+        uri = to_data_uri(raw, 1400, quality=60)
         css += (f"\n{sel}{{background:url('{uri}') center/cover no-repeat}}"
                 f"\n{sel}::before{{display:none}}")
         if cards:
